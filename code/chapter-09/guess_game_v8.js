@@ -12,6 +12,12 @@ do {
     // Game loop
     while (guess !== secret_number) {
         let user_input = await input(`Guess a number from ${MIN_NUMBER} to ${MAX_NUMBER}?`);
+        
+        if (user_input === null) {
+            console.log(`Giving up already? The secret number is ${secret_number}.`);
+            break; // Exit the Game Loop
+        }
+        
         guess = Number(user_input);
         
         // Validate the user input 
